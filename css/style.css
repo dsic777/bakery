@@ -1,0 +1,213 @@
+/* 나만의 빵집 스타일 — 5편 CSS 첫걸음 */
+
+/* 바탕과 글자 */
+body {
+  background: #fffaf3;   /* 크림색 */
+  color: #3b2a1a;        /* 진한 갈색 */
+  font-family: "맑은 고딕", sans-serif;
+  line-height: 1.7;      /* 줄 간격 */
+}
+
+/* 링크 밑줄 없애기 */
+a {
+  color: inherit;        /* 둘레 글자색 그대로 */
+  text-decoration: none;
+}
+
+/* 머리글 · 바닥글 */
+header, footer {
+  background: #3b2a1a;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+/* 제목 */
+h1 {
+  font-size: 44px;
+  color: #9a5b16;
+}
+h2 {
+  text-align: center;
+}
+
+/* 음료 표 */
+table {
+  margin: 0 auto;        /* 가운데로 */
+  border-collapse: collapse;
+  background: #fff;
+}
+th, td {
+  padding: 12px 24px;
+  border-bottom: 1px solid #eadbc6;
+}
+th {
+  background: #3b2a1a;
+  color: #fff;
+}
+
+/* 머리글 : 이름은 왼쪽, 메뉴는 오른쪽 */
+header {
+  display: flex;
+  justify-content: space-between;   /* 양 끝으로 */
+  align-items: center;              /* 세로 가운데 */
+}
+nav {
+  display: flex;
+  gap: 24px;                         /* 메뉴 사이 간격 */
+}
+
+/* 구역마다 여백 */
+section {
+  padding: 40px 24px;
+}
+
+/* 첫 화면 : 글은 왼쪽, 그림은 오른쪽 */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: #f8eedf;
+}
+.hero-text {
+  flex: 1;
+}
+.hero-pic {
+  flex: 1;
+  font-size: 140px;
+  text-align: center;
+}
+.btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 26px;
+  background: #3b2a1a;
+  color: #fff;
+  border-radius: 30px;
+}
+
+/* 가게 소개 : 상자 세 개를 가로로 */
+.about {
+  display: flex;
+  gap: 20px;
+}
+.about-box {
+  flex: 1;                           /* 똑같이 나눠 가지기 */
+  background: #fff;
+  border: 1px solid #eadbc6;         /* 테두리 */
+  border-radius: 16px;               /* 둥근 모서리 */
+  padding: 24px;                     /* 안쪽 여백 */
+  margin-bottom: 16px;               /* 바깥 여백 */
+}
+
+/* 빵 카드 : 가로로 늘어놓고, 넘치면 다음 줄로 */
+.cards {
+  list-style: none;                  /* 목록 점 없애기 */
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;                   /* 넘치면 다음 줄로 */
+  gap: 20px;
+}
+.card {
+  flex: 1 1 160px;                   /* 160px 아래로는 줄이지 않기 */
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(59, 42, 26, 0.12);   /* 그림자 */
+}
+.card-pic {
+  font-size: 56px;
+  text-align: center;
+  background: #fdf3e4;
+  border-radius: 12px;
+}
+.price {
+  display: block;                    /* 한 줄을 다 차지하게 */
+  margin-top: 8px;
+  font-size: 18px;
+  color: #9a5b16;
+}
+
+/* 오시는 길 */
+.visit {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  background: #f8eedf;
+}
+.visit-info {
+  flex: 1;
+}
+.visit h2 {                          /* visit 안의 h2 만 */
+  text-align: left;
+}
+dt {
+  font-weight: bold;
+  margin-top: 12px;
+}
+dd {
+  margin-left: 0;                     /* 들여쓰기 없애기 */
+}
+.tel {
+  color: #9a5b16;
+  font-weight: bold;
+}
+.visit-map {
+  flex: 1;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;                   /* 둥근 모서리 밖은 자르기 */
+}
+.visit-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 바닥글 */
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: #d9c9b6;
+}
+footer p {
+  margin: 4px 0;
+}
+.logo {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* ===== 휴대폰 화면 : 폭 768px 아래에서만 ===== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;     /* 가로 → 세로로 쌓기 */
+    gap: 8px;
+  }
+  nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  .hero-pic {
+    font-size: 100px;
+  }
+  .about {
+    flex-direction: column;
+  }
+  th, td {
+    padding: 10px 12px;         /* 표 칸 여백 줄이기 */
+  }
+  .visit {
+    flex-direction: column;
+  }
+  .visit-map {
+    width: 100%;
+  }
+}
