@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나만의 빵집 메뉴판 | 서울 행복구 빵·케이크 가격</title>
+<meta name="description" content="서울 행복구 나만의 빵집 메뉴판. 소금빵, 크루아상, 식빵, 단팥빵, 딸기 생크림 케이크, 아메리카노 가격을 방문 전에 확인하세요.">
+<style>
+  :root {
+    --brown: #6b4226;
+    --brown-dark: #4a2c17;
+    --cream: #fbf3e4;
+    --cream-light: #fffaf0;
+    --line: #ead9bd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--brown-dark);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  header {
+    background: var(--brown);
+    color: var(--cream-light);
+    text-align: center;
+    padding: 56px 20px 48px;
+    border-radius: 0 0 32px 32px;
+  }
+  header .icon { font-size: 64px; line-height: 1.2; }
+  header p.tag { font-size: 15px; letter-spacing: 2px; opacity: .85; margin-top: 8px; }
+  header h1 { font-size: clamp(32px, 9vw, 48px); margin: 4px 0 12px; }
+  main { max-width: 760px; margin: 0 auto; padding: 36px 20px; }
+  .shop-photo { display: block; width: 100%; height: auto; border-radius: 20px; margin-bottom: 36px; }
+  h2 { text-align: center; font-size: 24px; margin-bottom: 20px; }
+  .breads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    list-style: none;
+  }
+  .card {
+    background: var(--cream-light);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px 16px;
+    text-align: center;
+  }
+  .card .emoji { font-size: 56px; line-height: 1.3; }
+  .card h3 { font-size: 19px; margin-top: 8px; }
+  .card .price { font-size: 17px; font-weight: bold; color: var(--brown); margin-top: 4px; }
+  .hours {
+    margin-top: 36px;
+    background: var(--cream-light);
+    border: 2px dashed var(--brown);
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .hours h2 { margin-bottom: 8px; }
+  .hours .time { font-size: clamp(20px, 6vw, 28px); font-weight: bold; color: var(--brown); }
+  footer { text-align: center; padding: 8px 20px 36px; color: var(--brown); font-size: 15px; }
+  .menu {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--cream-light);
+    border-bottom: 1px solid var(--line);
+  }
+  .menu a {
+    color: var(--brown);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 999px;
+  }
+  .menu a[aria-current="page"] { background: var(--brown); color: var(--cream-light); }
+</style>
+</head>
+<body>
+  <nav class="menu">
+    <a href="index.html">🏠 첫 화면</a>
+    <a href="menu.html" aria-current="page">📋 메뉴판</a>
+  </nav>
+
+  <header>
+    <div class="icon" aria-hidden="true">📋</div>
+    <p class="tag">나만의 빵집</p>
+    <h1>메뉴판</h1>
+    <p>천천히 골라 보세요 🥖</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>빵 · 케이크 · 음료</h2>
+      <ul class="breads">
+        <li class="card">
+          <div class="emoji" aria-hidden="true">🥯</div>
+          <h3>소금빵</h3>
+          <p class="price">3,000원</p>
+        </li>
+        <li class="card">
+          <div class="emoji" aria-hidden="true">🥐</div>
+          <h3>크루아상</h3>
+          <p class="price">3,500원</p>
+        </li>
+        <li class="card">
+          <div class="emoji" aria-hidden="true">🍞</div>
+          <h3>식빵</h3>
+          <p class="price">4,000원</p>
+        </li>
+        <li class="card">
+          <div class="emoji" aria-hidden="true">🫘</div>
+          <h3>단팥빵</h3>
+          <p class="price">2,500원</p>
+        </li>
+        <li class="card">
+          <div class="emoji" aria-hidden="true">🍰</div>
+          <h3>딸기 생크림 케이크</h3>
+          <p class="price">6,500원</p>
+        </li>
+        <li class="card">
+          <div class="emoji" aria-hidden="true">☕</div>
+          <h3>아메리카노</h3>
+          <p class="price">3,000원</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>동네에서 만나요 🏡 나만의 빵집<br>서울시 행복구 빵집로 12 · 010-1234-5678</footer>
+</body>
+</html>
