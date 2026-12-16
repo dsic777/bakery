@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나만의 빵집 | 아침 7시, 갓 구운 빵</title>
+<style>
+  :root { --cream:#fbf3e4; --paper:#fffaf0; --brown:#4a2c17; --accent:#c4561f; --w:min(520px,72vw); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--cream); color:var(--brown); font:22px/1.75 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; overflow-x:hidden; }
+  body { -webkit-text-stroke:.4px currentColor; }   /* 글씨를 조금 진하게 */
+  h1,h2,h3,.logo,.card span,.call { -webkit-text-stroke:0; }
+  footer { -webkit-text-stroke:.2px currentColor; }
+  svg text { stroke:currentColor; stroke-width:0; font-weight:700; }
+  a { color:inherit; }
+  button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+  h1,h2 { line-height:1.22; letter-spacing:-.02em; }
+  h2 { font-size:clamp(40px,4.4vw,60px); margin-bottom:28px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+  .block { padding-top:110px; padding-bottom:110px; scroll-margin-top:40px; }
+
+  nav { position:fixed; inset:0 0 auto 0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:14px 4vw; background:rgba(255,250,240,.92); }
+  .logo { font-size:30px; font-weight:800; }
+  nav a { margin-left:28px; text-decoration:none; }
+  nav a:hover { color:var(--accent); }
+
+  .hero { position:relative; height:100vh; min-height:620px; overflow:hidden; display:flex; align-items:center; }
+  .hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%; animation:near 16s ease-out forwards; }
+  @keyframes near { from { transform:scale(1); } to { transform:scale(1.12); } }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(251,243,228,.95) 18%,rgba(251,243,228,.6) 38%,transparent 58%); }
+  .hero .wrap { position:relative; z-index:1; width:100%; max-width:none; padding:0 6vw; }
+  .hero h1 { font-size:clamp(42px,5vw,88px); }
+  .hero p { font-size:26px; margin:26px 0 34px; }
+  .btn { display:inline-block; background:var(--brown); color:var(--paper); border-radius:999px; padding:14px 38px; text-decoration:none; font-weight:bold; }
+  .status { margin-top:22px; color:var(--accent); font-weight:bold; }
+
+  .story { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; }
+  .story img, .split > img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:20px; }
+  .story ul { list-style:none; margin-top:30px; }
+  .story li { border-top:2px solid #e8d3b0; padding:16px 0; display:flex; gap:28px; }
+  .story li b { min-width:110px; color:var(--accent); }
+
+  .breads { background:var(--paper); }
+  .bread { display:grid; grid-template-columns:1.35fr 1fr; align-items:center; margin-top:56px; }
+  .bread img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:20px; }
+  .bread div { position:relative; margin-left:-70px; background:var(--cream); border-radius:20px; padding:36px 44px; box-shadow:0 20px 40px rgba(74,44,23,.16); }
+  .bread h3 { font-size:clamp(32px,3.6vw,48px); line-height:1.25; }
+  .bread b { display:block; margin-top:14px; font-size:38px; color:var(--accent); }
+  .bread:nth-of-type(even) { grid-template-columns:1fr 1.35fr; }
+  .bread:nth-of-type(even) img { order:2; }
+  .bread:nth-of-type(even) div { margin:0 -70px 0 0; z-index:1; }
+
+  .tour { padding:100px 0; text-align:center; }
+  .stage { perspective:1700px; height:calc(var(--w) * .75 + 120px); position:relative; cursor:grab; touch-action:pan-y; user-select:none; }
+  .ring { position:absolute; left:50%; top:50%; width:var(--w); height:calc(var(--w) * .75); margin:calc(var(--w) * -.375) 0 0 calc(var(--w) / -2); transform-style:preserve-3d; }
+  .card { position:absolute; inset:0; border-radius:20px; overflow:hidden; backface-visibility:hidden; border:8px solid var(--paper); box-shadow:0 24px 44px rgba(74,44,23,.22); }
+  .card img { width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .card span { position:absolute; inset:auto 0 0 0; padding:44px 22px 12px; text-align:left; color:var(--paper); font-weight:800; font-size:28px; background:linear-gradient(transparent,rgba(40,20,8,.9)); }
+  .controls { display:flex; justify-content:center; gap:14px; }
+  .controls button { background:var(--paper); border:2px solid #e8cfa8; border-radius:999px; padding:8px 28px; }
+
+  .board { background:var(--paper); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .board li { list-style:none; display:flex; align-items:baseline; gap:14px; padding:13px 0; font-size:28px; font-weight:bold; }
+  .board li i { flex:1; border-bottom:4px dotted #e0b97f; }
+
+  .info { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+  dt { font-weight:bold; font-size:25px; margin-top:22px; }
+  .call { display:block; font-weight:800; font-size:clamp(36px,4.4vw,56px); white-space:nowrap; text-decoration:none; }
+  .map { color:var(--accent); }
+  footer { background:var(--brown); color:var(--paper); text-align:center; padding:36px 20px; font-size:28px; font-weight:bold; }
+
+  dialog { margin:auto; border:0; padding:0; background:var(--paper); color:var(--brown); border-radius:20px; max-width:min(1100px,94vw); }
+  dialog::backdrop { background:rgba(30,16,6,.8); }
+  dialog img { display:block; width:100%; max-height:80vh; object-fit:contain; }
+  dialog form { display:flex; justify-content:space-between; align-items:center; padding:12px 22px; gap:20px; }
+  dialog button { background:var(--brown); color:var(--paper); border-radius:999px; padding:6px 30px; }
+
+  .gmap { display:block; width:100%; aspect-ratio:2/1; min-height:240px; margin-top:20px; border-radius:20px; border:2px solid #e8cfa8; }
+  .history { padding-bottom:110px; }
+  .history ol { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px; }
+  .history li { border-top:5px solid var(--accent); padding-top:16px; }
+  .history li b { font-size:40px; }
+  footer small { display:block; margin-top:14px; font-size:21px; font-weight:500; }
+  @media (max-width:820px) { .history ol { grid-template-columns:1fr; } }
+
+  .rise { transition:opacity .8s, transform .8s; }
+  .rise.wait { opacity:0; transform:translateY(40px); }
+
+  @media (max-width:820px) {
+    .logo { font-size:22px; } nav a { margin-left:12px; font-size:18px; }
+    .hero { align-items:flex-start; padding-top:110px; }
+    .hero::after { background:linear-gradient(rgba(251,243,228,.95) 40%,transparent 75%); }
+    .story, .split, .info, .bread, .bread:nth-of-type(even) { grid-template-columns:1fr; }
+    .bread div, .bread:nth-of-type(even) div { margin:-30px 16px 0; }
+    .bread:nth-of-type(even) img { order:0; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <span class="logo">나만의 빵집</span>
+    <div><a href="#story">이야기</a><a href="#signature">대표 빵</a><a href="#menu">메뉴판</a><a href="#visit">오시는 길</a></div>
+  </nav>
+
+  <header class="hero">
+    <img src="사진/0.jpg" alt="밀가루를 뿌린 작업대에서 반죽을 치대는 손">
+    <div class="wrap">
+      <h1>손으로 반죽해<br>아침에 굽습니다</h1>
+      <p>2012년부터 골목의 아침을 굽는 동네 빵집입니다.</p>
+      <a class="btn" href="#menu">메뉴 보기</a>
+      <p class="status" id="status">아침 7시에 문 열고 저녁 9시에 닫아요</p>
+    </div>
+  </header>
+
+  <section class="block wrap story rise" id="story">
+    <img src="사진/5.jpg" alt="오븐에서 빵을 꺼내는 제빵사">
+    <div>
+      <h2>하루 두 번,<br>오븐을 엽니다</h2>
+      <p>회사를 그만둔 2012년 겨울, 주인은 중고 오븐 하나를 들이고 새벽 네 시에 첫 반죽을 했습니다. 첫날 판 빵은 일곱 개. 남은 빵은 옆집과 나눠 먹었습니다.</p>
+      <p style="margin-top:14px">그때 옆집 할머니가 하신 말씀 「식기 전에 먹으니 참 좋네」가 이 가게의 약속이 됐습니다. 그래서 지금도 한 번에 쌓아 두지 않고 하루 두 번 나눠 굽습니다.</p>
+      <ul><li><b>아침 7시</b>첫 빵이 나와요</li><li><b>오후 2시</b>두 번째 빵이 나와요</li><li><b>월요일</b>하루 쉽니다</li></ul>
+    </div>
+  </section>
+
+  <section class="wrap history rise" aria-label="우리 빵집이 걸어온 길">
+    <h2>골목에서 보낸 시간</h2>
+    <ol><li><b>2012</b><p>골목 끝 여덟 평에서 문을 열었어요. 오븐은 한 대였습니다.</p></li><li><b>2015</b><p>소금빵이 입소문을 타 처음으로 줄이 생겼어요.</p></li><li><b>2019</b><p>옆 칸을 터서 창가 자리 여섯 개를 만들었어요.</p></li><li><b>2024</b><p>남는 빵을 동네 어르신 쉼터와 나누기 시작했어요.</p></li></ol>
+  </section>
+
+  <section class="breads block" id="signature">
+    <div class="wrap">
+      <h2>우리 집 대표 빵</h2>
+      <article class="bread rise"><img src="사진/6.jpg" alt="소금빵"><div><h3>소금빵</h3><p>겉은 바삭하고 속은 촉촉하게, 굵은 소금을 올렸어요.</p><b>3,000원</b></div></article>
+      <article class="bread rise"><img src="사진/7.jpg" alt="크루아상"><div><h3>크루아상</h3><p>겹겹이 결이 살아 있는 버터 향 가득한 빵.</p><b>3,500원</b></div></article>
+      <article class="bread rise"><img src="사진/8.jpg" alt="딸기 생크림 케이크"><div><h3>딸기 생크림 케이크</h3><p>미리 드시려면 이틀 전까지 전화해 주세요.</p><b>6,500원</b></div></article>
+      
+    </div>
+  </section>
+
+  <section class="tour" aria-label="가게 둘러보기">
+    <h2>가게 둘러보기</h2>
+    <div class="stage" id="stage">
+      <div class="ring" id="ring">
+        <button class="card" type="button"><img src="사진/1.jpg" alt="새벽에 불 켜진 빵집 앞모습"><span>동네 골목의 불 켜진 집</span></button>
+        <button class="card" type="button"><img src="사진/2.jpg" alt="빵이 가득한 나무 진열대"><span>가득 채운 진열대</span></button>
+        <button class="card" type="button"><img src="사진/3.jpg" alt="빵을 고르는 손님"><span>천천히 고르세요</span></button>
+        <button class="card" type="button"><img src="사진/4.jpg" alt="창가에서 빵을 먹는 손님"><span>창가에서 바로 한 입</span></button>
+        <button class="card" type="button"><img src="사진/5.jpg" alt="오븐에서 빵을 꺼내는 제빵사"><span>하루 두 번 굽습니다</span></button>
+        <button class="card" type="button"><img src="사진/6.jpg" alt="소금빵"><span>소금빵</span></button>
+        <button class="card" type="button"><img src="사진/7.jpg" alt="반으로 자른 크루아상"><span>크루아상</span></button>
+        <button class="card" type="button"><img src="사진/8.jpg" alt="딸기 생크림 케이크"><span>딸기 생크림 케이크</span></button>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="prev">이전</button>
+      <button type="button" id="play">멈춤</button>
+      <button type="button" id="next">다음</button>
+    </div>
+  </section>
+
+  <section class="board block" id="menu">
+    <div class="wrap split rise">
+      <div><h2>메뉴판</h2><ul><li>소금빵<i></i>3,000원</li><li>크루아상<i></i>3,500원</li><li>식빵<i></i>4,000원</li><li>단팥빵<i></i>2,500원</li><li>딸기 생크림 케이크<i></i>6,500원</li><li>아메리카노<i></i>3,000원</li></ul></div>
+      <img src="사진/2.jpg" alt="빵이 가득한 나무 진열대">
+    </div>
+  </section>
+
+  <main class="block wrap info" id="visit">
+    <section>
+      <h2>들르세요</h2>
+      <p>경기도 용인시 처인구 중부대로 1479 광정빌딩 1층 (가상주소)</p>
+      <a class="call" href="tel:010-1234-5678">010-1234-5678</a>
+      <p>아침 7시 ~ 저녁 9시, 월요일은 쉽니다.</p>
+      <iframe class="gmap" src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%B2%98%EC%9D%B8%EA%B5%AC%20%EC%A4%91%EB%B6%80%EB%8C%80%EB%A1%9C%201479&z=16&hl=ko&output=embed" title="구글 지도에서 나만의 빵집 위치" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <dl>
+        <dt>주차 되나요?</dt><dd>가게 앞에 2대 댈 수 있어요.</dd>
+        <dt>케이크를 미리 주문할 수 있나요?</dt><dd>이틀 전까지 전화로 주문해 주세요.</dd>
+        <dt>쉬는 날은 언제인가요?</dt><dd>매주 월요일에 쉽니다.</dd>
+        <dt>빵은 몇 시에 나오나요?</dt><dd>아침 7시와 오후 2시에 나와요.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>동네에서 만나요, 나만의 빵집<small>Since 2012 · 경기도 용인시 처인구 중부대로 1479 광정빌딩 1층 (가상주소) · 010-1234-5678<br>대표 김하늘 · 사업자등록번호 000-00-00000 (교육용 예시)</small></footer>
+
+  <dialog id="big">
+    <img alt="">
+    <form method="dialog"><b></b><button>닫기</button></form>
+  </dialog>
+
+<script>
+  const stage = document.getElementById('stage'), ring = document.getElementById('ring'),
+        cards = [...ring.children], big = document.getElementById('big'), play = document.getElementById('play');
+  const step = 360 / cards.length;
+  let angle = 0, target = null, running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let down = null, moved = 0, last = 0;
+  play.textContent = running ? '멈춤' : '돌리기';
+
+  // 사진을 원 모양으로 세운다
+  let radius;
+  const place = () => {
+    radius = cards[0].offsetWidth / 2 / Math.tan(Math.PI / cards.length) + 40;
+    cards.forEach((c, i) => c.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`);
+  };
+  place(); addEventListener('resize', place);
+
+  function frame(t) {
+    const dt = Math.min(t - last, 50); last = t;
+    if (target !== null) {
+      angle += (target - angle) * Math.min(dt / 180, 1);
+      if (Math.abs(target - angle) < .05) { angle = target; target = null; }
+    } else if (running && down === null && !big.open) angle -= dt * .006;
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${angle}deg)`;
+    cards.forEach((c, i) => {
+      const near = (Math.cos((i * step + angle) * Math.PI / 180) + 1) / 2;   // 앞 1, 뒤 0
+      c.style.filter = `opacity(${.45 + .55 * near ** 2})`;
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  const turn = dir => target = (Math.round((target ?? angle) / step) - dir) * step;
+  document.getElementById('prev').onclick = () => turn(-1);
+  document.getElementById('next').onclick = () => turn(1);
+  play.onclick = () => { running = !running; target = null; play.textContent = running ? '멈춤' : '돌리기'; };
+
+  // 마우스·손가락으로 돌리기
+  stage.addEventListener('pointerdown', e => { down = e.clientX; moved = 0; target = null; });
+  addEventListener('pointermove', e => {
+    if (down === null) return;
+    angle += (e.clientX - down) * .2; moved += Math.abs(e.clientX - down); down = e.clientX;
+  });
+  addEventListener('pointerup', () => down = null);
+  addEventListener('pointercancel', () => down = null);
+
+  cards.forEach(c => c.addEventListener('click', () => {
+    if (moved > 8) return;
+    const img = c.querySelector('img');
+    big.querySelector('img').src = img.src; big.querySelector('img').alt = img.alt;
+    big.querySelector('b').textContent = c.querySelector('span').textContent;
+    big.showModal();
+  }));
+
+  const now = new Date(), m = now.getHours() * 60 + now.getMinutes(), el = document.getElementById('status');
+  if (now.getDay() === 1) el.textContent = '월요일은 쉬는 날이에요. 내일 아침 7시에 만나요';
+  else if (m >= 420 && m < 1260) el.textContent = '지금 문 열었어요. 저녁 9시까지';
+  else el.textContent = '아침 7시에 문을 열어요';
+
+  // 화면에 들어오면 한 번 떠오른다
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { threshold:.15 });
+    document.querySelectorAll('.rise').forEach(x => { x.classList.add('wait'); io.observe(x); });
+  }
+</script>
+</body>
+</html>
